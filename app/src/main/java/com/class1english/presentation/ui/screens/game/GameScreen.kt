@@ -53,6 +53,7 @@ fun GameScreen(
     adManager: AdManager,
     adsEnabled: Boolean = true,
     reducedMotion: Boolean = false,
+    learningLanguage: com.class1english.domain.model.LearningLanguage = com.class1english.domain.model.LearningLanguage.ENGLISH,
     viewModel: GameViewModel = hiltViewModel()
 ) {
     val game by viewModel.game.collectAsStateWithLifecycle()
@@ -449,6 +450,7 @@ fun GameScreen(
                 } else {
                     Class1EnglishBoard(
                         game = g,
+                        learningLanguage = learningLanguage,
                         reducedMotion = reducedMotion,
                         onAnswerClick = { optionIndex ->
                             viewModel.onAnswerClick(optionIndex)

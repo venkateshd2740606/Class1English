@@ -77,6 +77,15 @@ enum class EngineMode(val displayName: String) {
     QUIZ("Quiz")
 }
 
+enum class LearningLanguage(val displayName: String) {
+    ENGLISH("English"),
+    HINDI("हिंदी"),
+    TELUGU("తెలుగు"),
+    TAMIL("தமிழ்"),
+    KANNADA("ಕನ್ನಡ"),
+    MALAYALAM("മലയാളം")
+}
+
 enum class PuzzleArchetype(val title: String, val description: String) {
     ARCHITECT("The Architect", "You plan ahead and rarely waste an answer."),
     SPRINTER("The Sprinter", "You answer quickly with confident choices."),
@@ -124,6 +133,15 @@ data class EnglishLessonItem(
     val id: Int,
     val promptEn: String,
     val promptHi: String? = null,
+    val promptTe: String? = null,
+    val promptTa: String? = null,
+    val promptKn: String? = null,
+    val promptMl: String? = null,
+    val hindiLabel: String? = null,
+    val teluguLabel: String? = null,
+    val tamilLabel: String? = null,
+    val kannadaLabel: String? = null,
+    val malayalamLabel: String? = null,
     val emoji: String,
     val word: String? = null,
     val sentence: String? = null,
@@ -132,7 +150,42 @@ data class EnglishLessonItem(
     val correctIndex: Int = 0
 ) {
     fun prompt(bilingual: Boolean = true): String =
-        if (bilingual && promptHi != null) "$promptEn\n$promptHi" else promptEn
+        promptFor(LearningLanguage.HINDI, bilingual)
+
+    fun promptFor(language: LearningLanguage, bilingual: Boolean = true): String {
+        val localized = when (language) {
+            LearningLanguage.ENGLISH -> promptEn
+            LearningLanguage.HINDI -> promptHi
+            LearningLanguage.TELUGU -> promptTe
+            LearningLanguage.TAMIL -> promptTa
+            LearningLanguage.KANNADA -> promptKn
+            LearningLanguage.MALAYALAM -> promptMl
+        }
+        return when {
+            language == LearningLanguage.ENGLISH -> promptEn
+            bilingual && localized != null -> "$localized\n$promptEn"
+            localized != null -> localized
+            else -> promptEn
+        }
+    }
+
+    fun labelFor(language: LearningLanguage): String? = when (language) {
+        LearningLanguage.ENGLISH -> word
+        LearningLanguage.HINDI -> hindiLabel
+        LearningLanguage.TELUGU -> teluguLabel
+        LearningLanguage.TAMIL -> tamilLabel
+        LearningLanguage.KANNADA -> kannadaLabel
+        LearningLanguage.MALAYALAM -> malayalamLabel
+    }
+
+    fun localizedSentence(language: LearningLanguage): String? = when (language) {
+        LearningLanguage.ENGLISH -> sentence ?: promptEn
+        LearningLanguage.HINDI -> promptHi
+        LearningLanguage.TELUGU -> promptTe
+        LearningLanguage.TAMIL -> promptTa
+        LearningLanguage.KANNADA -> promptKn
+        LearningLanguage.MALAYALAM -> promptMl
+    }
 }
 
 data class Class1EnglishLevel(
@@ -266,6 +319,7 @@ data class UserPreferences(
     val analyticsEnabled: Boolean = true,
     val personalizedAds: Boolean = false,
     val language: String = "system",
+    val learningLanguage: LearningLanguage = LearningLanguage.ENGLISH,
     val unlockedThemes: Set<String> = setOf(AppTheme.SYSTEM.name, AppTheme.LIGHT.name, AppTheme.DARK.name)
 )
 

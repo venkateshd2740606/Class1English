@@ -40,14 +40,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.class1english.R
 import com.class1english.domain.model.Class1EnglishGame
+import com.class1english.domain.model.LearningLanguage
 import com.class1english.domain.model.EngineMode
 import com.class1english.engine.Class1EnglishEngine
 
 @Composable
 fun Class1EnglishBoard(
     game: Class1EnglishGame,
+    learningLanguage: LearningLanguage,
     reducedMotion: Boolean,
-    showHindi: Boolean = true,
     onAnswerClick: (Int) -> Unit = {},
     onBrowseNext: () -> Unit = {},
     onBrowsePrev: () -> Unit = {},
@@ -95,10 +96,10 @@ fun Class1EnglishBoard(
         }
 
         when (game.level.mode) {
-            EngineMode.FLASHCARD -> FlashcardView(game, showHindi, onBrowseNext, onBrowsePrev)
-            EngineMode.READ -> ReadView(game, showHindi, onBrowseNext, onBrowsePrev)
-            EngineMode.SPELL -> SpellView(game, showHindi, onAnswerClick)
-            EngineMode.QUIZ -> QuizView(game, showHindi, onAnswerClick)
+            EngineMode.FLASHCARD -> FlashcardView(game, learningLanguage, onBrowseNext, onBrowsePrev)
+            EngineMode.READ -> ReadView(game, learningLanguage, onBrowseNext, onBrowsePrev)
+            EngineMode.SPELL -> SpellView(game, learningLanguage, onAnswerClick)
+            EngineMode.QUIZ -> QuizView(game, learningLanguage, onAnswerClick)
         }
 
         if (game.isCompleted) {
@@ -112,18 +113,21 @@ fun Class1EnglishBoard(
 @Composable
 private fun FlashcardView(
     game: Class1EnglishGame,
-    showHindi: Boolean,
+    learningLanguage: LearningLanguage,
     onNext: () -> Unit,
     onPrev: () -> Unit
 ) {
     val item = game.level.items.getOrNull(game.flashcardIndex) ?: return
-    val subtitle = if (showHindi) item.promptHi else null
+    val primaryWord = item.labelFor(learningLanguage) ?: item.word ?: item.promptEn.lines().first()
     val title = buildString {
         append(item.emoji)
         append("  ")
-        append(item.word ?: item.promptEn.lines().first())
+        append(primaryWord)
         item.sentence?.let { append("\n$it") }
     }
+    val subtitle = if (learningLanguage != LearningLanguage.ENGLISH) {
+        item.word ?: item.promptEn.lines().first()
+    } else null
     LargeCard(emoji = item.emoji, title = title, subtitle = subtitle)
 
     BrowseControls(game, onNext, onPrev)
@@ -132,15 +136,16 @@ private fun FlashcardView(
 @Composable
 private fun ReadView(
     game: Class1EnglishGame,
-    showHindi: Boolean,
+    learningLanguage: LearningLanguage,
     onNext: () -> Unit,
     onPrev: () -> Unit
 ) {
     val item = game.level.items.getOrNull(game.flashcardIndex) ?: return
+    val primary = item.localizedSentence(learningLanguage) ?: item.sentence ?: item.promptEn
     LargeCard(
         emoji = item.emoji,
-        title = item.sentence ?: item.promptEn,
-        subtitle = if (showHindi) item.promptHi else null
+        title = primary,
+        subtitle = if (learningLanguage != LearningLanguage.ENGLISH) item.sentence ?: item.promptEn else null
     )
     BrowseControls(game, onNext, onPrev)
 }
@@ -187,9 +192,9 @@ private fun BrowseControls(
 }
 
 @Composable
-private fun SpellView(game: Class1EnglishGame, showHindi: Boolean, onAnswerClick: (Int) -> Unit) {
+private fun SpellView(game: Class1EnglishGame, learningLanguage: LearningLanguage, onAnswerClick: (Int) -> Unit) {
     val item = game.currentItem ?: return
-    AnswerQuestionLayout(game, item, showHindi) {
+    AnswerQuestionLayout(game, item, learningLanguage) {
         Text(
             text = item.spellWord?.uppercase() ?: item.word?.uppercase().orEmpty(),
             style = MaterialTheme.typography.displaySmall,
@@ -215,14 +220,14 @@ private fun SpellView(game: Class1EnglishGame, showHindi: Boolean, onAnswerClick
 }
 
 @Composable
-private fun QuizView(game: Class1EnglishGame, showHindi: Boolean, onAnswerClick: (Int) -> Unit) {
+private fun QuizView(game: Class1EnglishGame, learningLanguage: LearningLanguage, onAnswerClick: (Int) -> Unit) {
     val item = game.currentItem ?: return
     val itemIndex = game.currentItemIndex
     val eliminated = game.eliminatedOptions.getOrElse(itemIndex) { emptySet() }
     val wasAnswered = game.quizAnswers.getOrNull(itemIndex) != null || game.awaitingAdvance
     val selectedAnswer = game.quizAnswers.getOrNull(itemIndex)
 
-    AnswerQuestionLayout(game, item, showHindi) {
+    AnswerQuestionLayout(game, item, learningLanguage) {
         item.options.forEachIndexed { index, option ->
             AnswerOption(
                 label = option,
@@ -240,7 +245,7 @@ private fun QuizView(game: Class1EnglishGame, showHindi: Boolean, onAnswerClick:
 private fun AnswerQuestionLayout(
     game: Class1EnglishGame,
     item: com.class1english.domain.model.EnglishLessonItem,
-    showHindi: Boolean,
+    learningLanguage: LearningLanguage,
     optionsContent: @Composable () -> Unit
 ) {
     Text(
@@ -250,8 +255,12 @@ private fun AnswerQuestionLayout(
     )
     LargeCard(
         emoji = item.emoji,
-        title = item.promptEn,
-        subtitle = if (showHindi) item.promptHi else null
+        title = if (learningLanguage == LearningLanguage.ENGLISH) {
+            item.promptEn
+        } else {
+            item.promptFor(learningLanguage, bilingual = false)
+        },
+        subtitle = if (learningLanguage != LearningLanguage.ENGLISH) item.promptEn else null
     )
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         optionsContent()

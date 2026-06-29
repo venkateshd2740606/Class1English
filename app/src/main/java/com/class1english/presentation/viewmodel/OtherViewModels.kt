@@ -10,6 +10,7 @@ import com.class1english.domain.model.ColorBlindMode
 import com.class1english.domain.model.Difficulty
 import com.class1english.domain.model.EconomyState
 import com.class1english.domain.model.PuzzleProfile
+import com.class1english.domain.model.LearningLanguage
 import com.class1english.domain.model.UserPreferences
 import com.class1english.domain.model.UserStats
 import com.class1english.domain.repository.ChallengeRepository
@@ -57,6 +58,8 @@ class SettingsViewModel @Inject constructor(
             LocaleHelper.applyAppLocale(languageCode)
         }
     }
+
+    fun setLearningLanguage(language: LearningLanguage) = update { it.copy(learningLanguage = language) }
 
     fun unlockTheme(themeId: String) {
         viewModelScope.launch { progressionRepository.unlockTheme(themeId) }

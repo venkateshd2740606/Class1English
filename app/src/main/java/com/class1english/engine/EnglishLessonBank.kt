@@ -7,65 +7,65 @@ import com.class1english.domain.model.EnglishLessonType
 object EnglishLessonBank {
 
     val alphabetFlashcards: List<EnglishLessonItem> = listOf(
-        flash(1, 'A', "Apple", "Seb", "🍎", "/a/ as in apple"),
-        flash(2, 'B', "Ball", "Gend", "⚽", "/b/ as in ball"),
-        flash(3, 'C', "Cat", "Billi", "🐱", "/k/ as in cat"),
-        flash(4, 'D', "Dog", "Kutta", "🐕", "/d/ as in dog"),
-        flash(5, 'E', "Egg", "Anda", "🥚", "/e/ as in egg"),
-        flash(6, 'F', "Fish", "Machhli", "🐟", "/f/ as in fish"),
-        flash(7, 'G', "Goat", "Bakri", "🐐", "/g/ as in goat"),
-        flash(8, 'H', "Hat", "Topi", "🎩", "/h/ as in hat"),
-        flash(9, 'I', "Igloo", "Barf ka ghar", "🏠", "/i/ as in igloo"),
-        flash(10, 'J', "Juice", "Juice", "🧃", "/j/ as in juice"),
-        flash(11, 'K', "Kite", "Patang", "🪁", "/k/ as in kite"),
-        flash(12, 'L', "Lion", "Sher", "🦁", "/l/ as in lion"),
-        flash(13, 'M', "Map", "Naqsha", "🗺️", "/m/ as in map"),
-        flash(14, 'N', "Nest", "Ghonsla", "🪺", "/n/ as in nest"),
-        flash(15, 'O', "Orange", "Santra", "🍊", "/o/ as in orange"),
-        flash(16, 'P', "Pen", "Kalami", "🖊️", "/p/ as in pen"),
-        flash(17, 'Q', "Queen", "Rani", "👑", "/kw/ as in queen"),
-        flash(18, 'R', "Rat", "Chuha", "🐀", "/r/ as in rat"),
-        flash(19, 'S', "Sun", "Suraj", "☀️", "/s/ as in sun"),
-        flash(20, 'T', "Tree", "Ped", "🌳", "/t/ as in tree"),
-        flash(21, 'U', "Umbrella", "Chhata", "☂️", "/u/ as in umbrella"),
-        flash(22, 'V', "Van", "Van", "🚐", "/v/ as in van"),
-        flash(23, 'W', "Water", "Paani", "💧", "/w/ as in water"),
-        flash(24, 'X', "Box", "Dabba", "📦", "/ks/ as in box"),
-        flash(25, 'Y', "Yak", "Yak", "🐂", "/y/ as in yak"),
-        flash(26, 'Z', "Zebra", "Zebra", "🦓", "/z/ as in zebra")
+        flash(1, 'A', "Apple", "Seb", "ఆపిల్", "ஆப்பிள்", "ಸೇಬು", "ആപ്പിൾ", "🍎", "/a/ as in apple"),
+        flash(2, 'B', "Ball", "Gend", "బంతి", "பந்து", "ಬಾಲ್", "ബാല്", "⚽", "/b/ as in ball"),
+        flash(3, 'C', "Cat", "Billi", "పిల్లి", "பூனை", "ಬೆಕ್ಕು", "പൂച്ച", "🐱", "/k/ as in cat"),
+        flash(4, 'D', "Dog", "Kutta", "కుక్క", "நாய்", "ನಾಯಿ", "നായ്", "🐕", "/d/ as in dog"),
+        flash(5, 'E', "Egg", "Anda", "గుడ్డు", "முட்டை", "ಮೊಟ್ಟೆ", "മുട്ട", "🥚", "/e/ as in egg"),
+        flash(6, 'F', "Fish", "Machhli", "చేప", "மீன்", "ಮೀನು", "മീൻ", "🐟", "/f/ as in fish"),
+        flash(7, 'G', "Goat", "Bakri", "మేక", "ஆடு", "ಆಡು", "ആട്", "🐐", "/g/ as in goat"),
+        flash(8, 'H', "Hat", "Topi", "టోపీ", "தொப்பி", "ಟೋಪಿ", "തൊപ്പി", "🎩", "/h/ as in hat"),
+        flash(9, 'I', "Igloo", "Barf ka ghar", "ఐగ్లూ", "பனி வீடு", "ಮಂಜಿನ ಮನೆ", "മഞ്ഞു വീട്", "🏠", "/i/ as in igloo"),
+        flash(10, 'J', "Juice", "Juice", "జ్యూస్", "ஜூஸ்", "ಜ್ಯೂಸ್", "ജ്യൂസ്", "🧃", "/j/ as in juice"),
+        flash(11, 'K', "Kite", "Patang", "గాలిపటం", "பட்டம்", "ಗಾಳಿಪಟ", "പട്ടം", "🪁", "/k/ as in kite"),
+        flash(12, 'L', "Lion", "Sher", "సింహం", "சிங்கம்", "ಸಿಂಹ", "പുലി", "🦁", "/l/ as in lion"),
+        flash(13, 'M', "Map", "Naqsha", "నకశా", "வரைபடம்", "ನಕ್ಷೆ", "മാപ്പ്", "🗺️", "/m/ as in map"),
+        flash(14, 'N', "Nest", "Ghonsla", "గూడు", "கூடு", "ಗೂಡು", "കൂട്", "🪺", "/n/ as in nest"),
+        flash(15, 'O', "Orange", "Santra", "నారింజ", "ஆரஞ்சு", "ಕಿತ್ತಳೆ", "ഓരഞ്ച്", "🍊", "/o/ as in orange"),
+        flash(16, 'P', "Pen", "Kalami", "పెన్", "பேனா", "ಪೆನ್", "പേന", "🖊️", "/p/ as in pen"),
+        flash(17, 'Q', "Queen", "Rani", "రాణి", "ராணி", "ರಾಣಿ", "രാജ്ഞി", "👑", "/kw/ as in queen"),
+        flash(18, 'R', "Rat", "Chuha", "ఎలుక", "எலி", "ಇಲಿ", "എലി", "🐀", "/r/ as in rat"),
+        flash(19, 'S', "Sun", "Suraj", "సూర్యుడు", "சூரியன்", "ಸೂರ್ಯ", "സൂര്യൻ", "☀️", "/s/ as in sun"),
+        flash(20, 'T', "Tree", "Ped", "చెట్టు", "மரம்", "ಮರ", "മരം", "🌳", "/t/ as in tree"),
+        flash(21, 'U', "Umbrella", "Chhata", "గొడుగు", "குடை", "ಗಳಿಗೆ", "കുട", "☂️", "/u/ as in umbrella"),
+        flash(22, 'V', "Van", "Van", "వ్యాన్", "வான்", "ವ್ಯಾನ್", "വാൻ", "🚐", "/v/ as in van"),
+        flash(23, 'W', "Water", "Paani", "నీరు", "நீர்", "ನೀರು", "വെള്ളം", "💧", "/w/ as in water"),
+        flash(24, 'X', "Box", "Dabba", "పెట్టె", "பெட்டி", "ಪೆಟ್ಟಿಗೆ", "പെട്ടി", "📦", "/ks/ as in box"),
+        flash(25, 'Y', "Yak", "Yak", "యాక్", "யாக்", "ಯಾಕ್", "യാക്", "🐂", "/y/ as in yak"),
+        flash(26, 'Z', "Zebra", "Zebra", "జీబ్రా", "வரிக்குதிரை", "ವರೆಗೋ", "വരയ്ക്കുദിര", "🦓", "/z/ as in zebra")
     )
 
     val phonicsFlashcards: List<EnglishLessonItem> = listOf(
-        wordFlash(101, "cat", "Billi", "🐱", "C-A-T says cat."),
-        wordFlash(102, "dog", "Kutta", "🐕", "D-O-G says dog."),
-        wordFlash(103, "sun", "Suraj", "☀️", "S-U-N says sun."),
-        wordFlash(104, "pen", "Kalami", "🖊️", "P-E-N says pen."),
-        wordFlash(105, "bat", "Bat", "🏏", "B-A-T says bat."),
-        wordFlash(106, "hat", "Topi", "🎩", "H-A-T says hat."),
-        wordFlash(107, "map", "Naqsha", "🗺️", "M-A-P says map."),
-        wordFlash(108, "cup", "Pyala", "☕", "C-U-P says cup.")
+        wordFlash(101, "cat", "Billi", "పిల్లి", "பூனை", "ಬೆಕ್ಕು", "പൂച്ച", "🐱", "C-A-T says cat."),
+        wordFlash(102, "dog", "Kutta", "కుక్క", "நாய்", "ನಾಯಿ", "നായ്", "🐕", "D-O-G says dog."),
+        wordFlash(103, "sun", "Suraj", "సూర్యుడు", "சூரியன்", "ಸೂರ್ಯ", "സൂര്യൻ", "☀️", "S-U-N says sun."),
+        wordFlash(104, "pen", "Kalami", "పెన్", "பேனா", "ಪೆನ್", "പേന", "🖊️", "P-E-N says pen."),
+        wordFlash(105, "bat", "Bat", "బాట్", "மட்டை", "ಬ್ಯಾಟ್", "ബാറ്റ്", "🏏", "B-A-T says bat."),
+        wordFlash(106, "hat", "Topi", "టోపీ", "தொப்பி", "ಟೋಪಿ", "തൊപ്പി", "🎩", "H-A-T says hat."),
+        wordFlash(107, "map", "Naqsha", "నకశా", "வரைபடம்", "ನಕ್ಷೆ", "മാപ്പ്", "🗺️", "M-A-P says map."),
+        wordFlash(108, "cup", "Pyala", "కప్", "கோப்பை", "ಕಪ್", "കപ്പ്", "☕", "C-U-P says cup.")
     )
 
     val sightWordFlashcards: List<EnglishLessonItem> = listOf(
-        sightFlash(201, "the", "yeh / woh", "📖", "We see the word the in books."),
-        sightFlash(202, "and", "aur", "➕", "Cat and dog play."),
-        sightFlash(203, "is", "hai", "✅", "This is a pen."),
-        sightFlash(204, "in", "mein", "📦", "The cat is in the box."),
-        sightFlash(205, "it", "yeh", "👆", "It is big."),
-        sightFlash(206, "you", "tum", "🫵", "You can read!"),
-        sightFlash(207, "we", "hum", "👫", "We go to school."),
-        sightFlash(208, "my", "mera / meri", "❤️", "This is my book.")
+        sightFlash(201, "the", "yeh / woh", "yeh / woh", "yeh / woh", "yeh / woh", "yeh / woh", "📖", "We see the word the in books."),
+        sightFlash(202, "and", "aur", "aur", "aur", "aur", "aur", "➕", "Cat and dog play."),
+        sightFlash(203, "is", "hai", "hai", "hai", "hai", "hai", "✅", "This is a pen."),
+        sightFlash(204, "in", "mein", "mein", "mein", "mein", "mein", "📦", "The cat is in the box."),
+        sightFlash(205, "it", "yeh", "yeh", "yeh", "yeh", "yeh", "👆", "It is big."),
+        sightFlash(206, "you", "tum", "tum", "tum", "tum", "tum", "🫵", "You can read!"),
+        sightFlash(207, "we", "hum", "hum", "hum", "hum", "hum", "👫", "We go to school."),
+        sightFlash(208, "my", "mera / meri", "mera / meri", "mera / meri", "mera / meri", "mera / meri", "❤️", "This is my book.")
     )
 
     val sentenceReadItems: List<EnglishLessonItem> = listOf(
-        read(301, "This is a cat.", "Yeh ek billi hai.", "🐱"),
-        read(302, "I can run.", "Main daud sakta hoon.", "🏃"),
-        read(303, "The sun is hot.", "Suraj garm hai.", "☀️"),
-        read(304, "I see a dog.", "Main ek kutta dekhta hoon.", "🐕"),
-        read(305, "This is my pen.", "Yeh meri kalami hai.", "🖊️"),
-        read(306, "We play in the park.", "Hum park mein khelte hain.", "🌳"),
-        read(307, "The hat is red.", "Topi laal hai.", "🎩"),
-        read(308, "You and I are friends.", "Tum aur main dost hain.", "👫")
+        read(301, "This is a cat.", "Yeh ek billi hai.", "ఇది ఒక పిల్లి.", "இது ஒரு பூனை.", "ಇದು ಒಂದು ಬೆಕ್ಕು.", "ഇത് ഒരു പൂച്ച.", "🐱"),
+        read(302, "I can run.", "Main daud sakta hoon.", "నేను పరుగెత్తగలను.", "நான் ஓட முடியும்.", "ನಾನು ಓಡಬಹುದು.", "എനിക്ക് ഓടാം.", "🏃"),
+        read(303, "The sun is hot.", "Suraj garm hai.", "సూర్యుడు వేడిగా ఉంది.", "சூரியன் சூடாக இருக்கிறது.", "ಸೂರ್ಯ ಬಿಸಿಯಾಗಿದೆ.", "സൂര്യൻ ചൂടാണ്.", "☀️"),
+        read(304, "I see a dog.", "Main ek kutta dekhta hoon.", "నేను ఒక కుక్కను చూస్తాను.", "நான் ஒரு நாயைப் பார்க்கிறேன்.", "ನಾನು ಒಂದು ನಾಯಿಯನ್ನು ನೋಡುತ್ತೇನೆ.", "എനിക്ക് ഒരു നായയെ കാണാം.", "🐕"),
+        read(305, "This is my pen.", "Yeh meri kalami hai.", "ఇది నా పెన్.", "இது என் பேனா.", "ಇದು ನನ್ನ ಪೆನ್.", "ഇത് എന്റെ പേന.", "🖊️"),
+        read(306, "We play in the park.", "Hum park mein khelte hain.", "మేము పార్క్‌లో ఆడుతాము.", "நாங்கள் பூங்காவில் விளையாடுகிறோம்.", "ನಾವು ಪಾರ್ಕ್‌ನಲ್ಲಿ ಆಡುತ್ತೇವೆ.", "ഞങ്ങൾ പാർക്കിൽ കളിക്കുന്നു.", "🌳"),
+        read(307, "The hat is red.", "Topi laal hai.", "టోపీ ఎరుపు.", "தொப்பி சிவப்பு.", "ಟೋಪಿ ಕೆಂಪು.", "തൊപ്പി ചുവപ്പ്.", "🎩"),
+        read(308, "You and I are friends.", "Tum aur main dost hain.", "నీవు మరియు నేను స్నేహితులు.", "நீயும் நானும் நண்பர்கள்.", "ನೀನು ಮತ್ತು ನಾನು ಸ್ನೇಹಿತರು.", "നീയും ഞാനും സുഹൃത്തുകൾ.", "👫")
     )
 
     val phonicsSpellItems: List<EnglishLessonItem> = listOf(
@@ -177,12 +177,21 @@ object EnglishLessonBank {
         letter: Char,
         word: String,
         hi: String,
+        te: String,
+        ta: String,
+        kn: String,
+        ml: String,
         emoji: String,
         sound: String
     ): EnglishLessonItem = EnglishLessonItem(
         id = id,
         promptEn = "$letter — $word\n$sound",
         promptHi = "$letter — $hi",
+        hindiLabel = hi,
+        teluguLabel = te,
+        tamilLabel = ta,
+        kannadaLabel = kn,
+        malayalamLabel = ml,
         emoji = emoji,
         word = word,
         sentence = "$letter is for $word."
@@ -192,12 +201,21 @@ object EnglishLessonBank {
         id: Int,
         word: String,
         hi: String,
+        te: String,
+        ta: String,
+        kn: String,
+        ml: String,
         emoji: String,
         sentence: String
     ): EnglishLessonItem = EnglishLessonItem(
         id = id,
         promptEn = word.uppercase(),
         promptHi = hi,
+        hindiLabel = hi,
+        teluguLabel = te,
+        tamilLabel = ta,
+        kannadaLabel = kn,
+        malayalamLabel = ml,
         emoji = emoji,
         word = word,
         sentence = sentence
@@ -207,19 +225,51 @@ object EnglishLessonBank {
         id: Int,
         word: String,
         hi: String,
+        te: String,
+        ta: String,
+        kn: String,
+        ml: String,
         emoji: String,
         sentence: String
     ): EnglishLessonItem = EnglishLessonItem(
         id = id,
         promptEn = word,
         promptHi = hi,
+        hindiLabel = hi,
+        teluguLabel = te,
+        tamilLabel = ta,
+        kannadaLabel = kn,
+        malayalamLabel = ml,
         emoji = emoji,
         word = word,
         sentence = sentence
     )
 
-    private fun read(id: Int, en: String, hi: String, emoji: String): EnglishLessonItem =
-        EnglishLessonItem(id, en, hi, emoji, sentence = en)
+    private fun read(
+        id: Int,
+        en: String,
+        hi: String,
+        te: String,
+        ta: String,
+        kn: String,
+        ml: String,
+        emoji: String
+    ): EnglishLessonItem = EnglishLessonItem(
+        id = id,
+        promptEn = en,
+        promptHi = hi,
+        promptTe = te,
+        promptTa = ta,
+        promptKn = kn,
+        promptMl = ml,
+        hindiLabel = hi,
+        teluguLabel = te,
+        tamilLabel = ta,
+        kannadaLabel = kn,
+        malayalamLabel = ml,
+        emoji = emoji,
+        sentence = en
+    )
 
     private fun spell(
         id: Int,
@@ -237,6 +287,15 @@ object EnglishLessonBank {
             id = id,
             promptEn = "Fill the missing letter",
             promptHi = "Khali akshar bharein",
+            promptTe = "Khali akshar bharein",
+            promptTa = "Khali akshar bharein",
+            promptKn = "Khali akshar bharein",
+            promptMl = "Khali akshar bharein",
+            hindiLabel = hi,
+            teluguLabel = hi,
+            tamilLabel = hi,
+            kannadaLabel = hi,
+            malayalamLabel = hi,
             emoji = emoji,
             word = word,
             spellWord = display,
@@ -252,5 +311,16 @@ object EnglishLessonBank {
         emoji: String,
         options: List<String>,
         correctIndex: Int
-    ): EnglishLessonItem = EnglishLessonItem(id, en, hi, emoji, options = options, correctIndex = correctIndex)
+    ): EnglishLessonItem = EnglishLessonItem(
+        id = id,
+        promptEn = en,
+        promptHi = hi,
+        promptTe = hi,
+        promptTa = hi,
+        promptKn = hi,
+        promptMl = hi,
+        emoji = emoji,
+        options = options,
+        correctIndex = correctIndex
+    )
 }
